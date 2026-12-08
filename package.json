@@ -1,0 +1,34 @@
+{
+  "name": "anything-agy",
+  "version": "0.1.0",
+  "description": "Multi-profile physically isolated local daemon and desktop-style Web workbench for Antigravity CLI (agy acp).",
+  "license": "MIT",
+  "keywords": [
+    "antigravity",
+    "agy",
+    "acp",
+    "ai-agent",
+    "workbench",
+    "isolation",
+    "daemon"
+  ],
+  "engines": {
+    "node": ">=22.12.0",
+    "pnpm": ">=12.0.0"
+  },
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "scripts": {
+    "dev": "tsc -b tsconfig.build.json && node -e \"import('node:child_process').then(({spawn})=>{const s=spawn(process.execPath,['apps/server/dist/server.js'],{stdio:'inherit',env:{...process.env,NODE_ENV:'development'}});const w=spawn('pnpm',['--filter','@anything-agy/web','dev'],{stdio:'inherit',shell:true});const stop=()=>{s.kill();w.kill();};process.on('SIGINT',stop);process.on('SIGTERM',stop);s.on('exit',(c)=>{if(c)process.exitCode=c;w.kill();});w.on('exit',(c)=>{if(c)process.exitCode=c;s.kill();});})\"",
+    "build": "tsc -b tsconfig.build.json && pnpm --filter @anything-agy/web build",
+    "start": "node apps/server/dist/server.js",
+    "typecheck": "tsc -p tsconfig.typecheck.json --noEmit && pnpm --filter @anything-agy/web typecheck",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}

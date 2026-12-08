@@ -1,0 +1,25 @@
+{
+  "name": "@anything-agy/hermes-adapter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./mcp-server": {
+      "types": "./dist/mcp-server.d.ts",
+      "import": "./dist/mcp-server.js"
+    }
+  },
+  "bin": {
+    "anything-agy-mcp": "./dist/mcp-server.js"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@anything-agy/protocol": "workspace:*"
+  }
+}

@@ -1,0 +1,40 @@
+name: Bug report
+description: Report a reproducible defect in anything-agy
+title: '[bug] '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include secrets, API keys (`GEMINI_API_KEY`), bearer tokens, private memory content, or personal data. Report security issues privately via SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Environment versions
+      description: anything-agy commit/version, Node.js, pnpm, OS, and `agy --version`
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction
+      description: Minimal steps or a test case that reproduces the issue
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Verification
+      description: Output of `pnpm run typecheck`, `pnpm run build`, and `pnpm run test` if relevant.

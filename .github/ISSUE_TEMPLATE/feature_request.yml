@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest a capability or behavior change
+title: '[feature] '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Describe the behavior you want, along with isolation/security impacts.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - protocol / schemas
+        - core / profile isolation
+        - core / plugin pipeline
+        - core / ACP runtime & approvals
+        - server / REST & SSE API
+        - web / workbench UI
+        - documentation / CI
+        - other
+    validations:
+      required: true
